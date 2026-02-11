@@ -1,0 +1,123 @@
+1. Write a solution to report the first name, last name, city, and state of each person in the Person table. If the address of a personId is not present in the Address table, report null instead.
+
+Return the result table in any order.
+
+The result format is in the following example.
+
+Input:
+
+Person table:
++----------+----------+-----------+
+| personId | lastName | firstName |
++----------+----------+-----------+
+| 1        | Wang     | Allen     |
+| 2        | Alice    | Bob       |
++----------+----------+-----------+
+Address table:
++-----------+----------+---------------+------------+
+| addressId | personId | city          | state      |
++-----------+----------+---------------+------------+
+| 1         | 2        | New York City | New York   |
+| 2         | 3        | Leetcode      | California |
++-----------+----------+---------------+------------+
+Output:
++-----------+----------+---------------+----------+
+| firstName | lastName | city          | state    |
++-----------+----------+---------------+----------+
+| Allen     | Wang     | Null          | Null     |
+| Bob       | Alice    | New York City | New York |
++-----------+----------+---------------+----------+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                        -- Solution --
+
+SELECT
+    p.firstName,
+    p.lastName,
+    a.city,
+    a.state
+FROM
+    Person p
+LEFT JOIN
+    Address a
+ON
+    p.personId = a.personId;
+
+---------------------------------------------------------------------------------------------------------------------------------------------------
+
+2. Write a solution to find all customers who never order anything.
+
+Return the result table in any order.
+
+The result format is in the following example.
+
+Input:
+
+Customers table:
++----+-------+
+| id | name  |
++----+-------+
+| 1  | Joe   |
+| 2  | Henry |
+| 3  | Sam   |
+| 4  | Max   |
++----+-------+
+
+Orders table:
++----+------------+
+| id | customerId |
++----+------------+
+| 1  | 3          |
+| 2  | 1          |
++----+------------+
+
+Output:
++-----------+
+| Customers |
++-----------+
+| Henry     |
+| Max       |
++-----------+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                        -- Solution --
+
+SELECT
+    c.name AS Customers
+FROM
+    Customers c
+LEFT JOIN
+    Orders o
+ON
+    c.id = o.customerId
+WHERE
+    o.id IS NULL;
+
+---------------------------------------------------------------------------------------------------------------------------------------------------
+-- Explaination --
+
+When we use Left join like -
+
+SELECT
+    c.id,c.name,o.id,o.customerId
+FROM
+    Customers c
+LEFT JOIN
+    Orders o
+ON
+    c.id = o.customerId
+
+WE GET :-
+
+| id | name  | id   | customerId |
+| -- | ----- | ---- | ---------- |
+| 1  | Joe   | 2    | 1          |
+| 2  | Henry | null | null       |
+| 3  | Sam   | 1    | 3          |
+| 4  | Max   | null | null       |
+
+Now, we just add a WHERE clause with condition (WHERE o.id IS NULL) which gives names of all customers who haven't ordered.
+
+NOTE:- (WHERE o.customerId IS NULL) will also work
+
+
